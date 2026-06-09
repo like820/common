@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encouragement Companion Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-color: #f4f6f8; 
+            --text-main: #004282;
+            --primary-color: #004282;
+            --font-sans: 'Source Sans 3', sans-serif;
+            --font-mono: 'Source Code Pro', monospace;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0; padding: 40px;
+            display: flex; flex-direction: column; align-items: center;
+            height: 100vh; justify-content: center;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 20px; text-transform: lowercase; }
+        p { font-size: 1.5rem; max-width: 600px; text-align: center; margin-bottom: 40px; }
+
+        .btn {
+            font-family: var(--font-mono); font-size: 1.5rem; font-weight: bold;
+            padding: 16px 32px; background: transparent; color: var(--primary-color);
+            border: 4px solid var(--primary-color); cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+        }
+        .btn:hover { background: rgba(0,66,130,0.1); transform: translateY(-4px); }
+        .btn:active { transform: translateY(0); }
+
+        /* --- Companion Styles --- */
+        #companion-container {
+            position: fixed;
+            bottom: 40px; right: 40px;
+            display: flex; flex-direction: column; align-items: flex-end;
+            z-index: 1000;
+        }
+
+        /* Speech Bubble */
+        .speech-bubble {
+            background: var(--primary-color);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 1.2rem; font-weight: bold;
+            padding: 16px 24px;
+            border-radius: 20px 20px 0 20px;
+            margin-bottom: 16px;
+            max-width: 250px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,66,130,0.2);
+            
+            /* Hidden by default */
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+
+        .speech-bubble.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Logo Avatar */
+        .companion-avatar {
+            width: 100px; height: 100px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 10px 30px rgba(0,66,130,0.3);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .companion-avatar:hover {
+            transform: scale(1.1);
+            animation-play-state: paused;
+        }
+
+        .companion-avatar svg {
+            width: 60%; height: 60%;
+        }
+
+        /* Bouncing animation when speaking */
+        .companion-avatar.speaking {
+            animation: bounceTalk 0.5s infinite alternate;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes bounceTalk {
+            0% { transform: scale(1) translateY(0); }
+            100% { transform: scale(1.05) translateY(-5px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Workshop Environment Demo</h1>
+    <p>Imagine you are working on a tough step in a workshop. Sometimes you just need a little push!</p>
+    
+    <button class="btn" id="simulate-action-btn">Simulate "Next Step" Click</button>
+
+    <!-- The Encouragement Companion -->
+    <div id="companion-container">
+        <div class="speech-bubble" id="companion-speech">You can make it!</div>
+        
+        <div class="companion-avatar" id="companion-avatar" title="Click me for a boost!">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- White plant/flower logo -->
+                <path d="M40 85 C30 85, 20 80, 25 65 C10 65, 5 45, 20 40 C15 25, 25 10, 35 25 C40 15, 60 15, 55 35 C70 25, 85 35, 70 50 C85 60, 80 80, 65 75 C60 90, 45 90, 40 85 Z" fill="#ffffff"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "You can make it!",
+            "You're doing great!",
+            "Take your time, no rush.",
+            "Wow, look at you go!",
+            "Mistakes are just happy accidents!",
+            "Almost there!",
+            "Great job on that last step!",
+            "Learning is a process, keep it up!"
+        ];
+
+        const bubble = document.getElementById('companion-speech');
+        const avatar = document.getElementById('companion-avatar');
+        const simulateBtn = document.getElementById('simulate-action-btn');
+
+        let hideTimeout;
+
+        function giveEncouragement() {
+            // Clear existing timeout if we click repeatedly
+            clearTimeout(hideTimeout);
+            
+            // Pick a random message
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            bubble.textContent = randomMsg;
+
+            // Show bubble and animate avatar
+            bubble.classList.add('show');
+            avatar.classList.add('speaking');
+
+            // Hide after 3.5 seconds
+            hideTimeout = setTimeout(() => {
+                bubble.classList.remove('show');
+                avatar.classList.remove('speaking');
+            }, 3500);
+        }
+
+        // Trigger when clicking the avatar directly
+        avatar.addEventListener('click', giveEncouragement);
+
+        // Trigger randomly when simulating a "Next Step" click
+        simulateBtn.addEventListener('click', () => {
+            // 50% chance to show encouragement on a "Next Step"
+            if (Math.random() > 0.5) {
+                setTimeout(giveEncouragement, 500); // slight delay feels more natural
+            }
+        });
+
+        // Optional: Random passive encouragement every 15 seconds if idle
+        setInterval(() => {
+            if (!bubble.classList.contains('show') && Math.random() > 0.7) {
+                giveEncouragement();
+            }
+        }, 15000);
+
+    </script>
+</body>
+</html>

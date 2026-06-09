@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommonOS - Collaborative Practical Knowledge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-level-1">
+    <!-- Startup Animation Screen -->
+    <div id="startup-screen">
+        <svg id="startup-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 85 C30 85, 20 80, 25 65 C10 65, 5 45, 20 40 C15 25, 25 10, 35 25 C40 15, 60 15, 55 35 C70 25, 85 35, 70 50 C85 60, 80 80, 65 75 C60 90, 45 90, 40 85 Z" fill="#ffffff" filter="drop-shadow(0px 4px 8px rgba(0,0,0,0.2))"/>
+        </svg>
+    </div>
+
+    <!-- UI Chrome (Hidden on level 1) -->
+    <header class="navbar hide-on-level-1">
+        <div class="navbar-content">
+            <div class="logo" id="nav-home">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M40 85 C30 85, 20 80, 25 65 C10 65, 5 45, 20 40 C15 25, 25 10, 35 25 C40 15, 60 15, 55 35 C70 25, 85 35, 70 50 C85 60, 80 80, 65 75 C60 90, 45 90, 40 85 Z" fill="currentColor"/>
+                </svg>
+                <span>/common</span>
+            </div>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <!-- View: Library -->
+        <section id="view-library" class="view active">
+            <div class="library-header hide-on-level-1">
+                <div>
+                    <h1>Guide Library</h1>
+                    <p>Discover, adapt, and preserve practical knowledge.</p>
+                </div>
+            </div>
+            <div class="guide-grid" id="library-grid">
+                <!-- Guide Cards + Create Card injected here -->
+            </div>
+        </section>
+
+        <!-- View: Guide Overview -->
+        <section id="view-guide-overview" class="view hidden">
+            <div class="guide-overview-layout">
+                <div class="guide-header">
+                    <h1 id="overview-title">Guide Title</h1>
+                </div>
+
+                <div class="guide-content">
+                    <h2 class="hide-on-level-1">What you need</h2>
+                    <ul id="overview-materials" class="materials-list">
+                        <!-- Materials injected here -->
+                    </ul>
+                </div>
+                
+                <!-- Start button removed, now handled dynamically in bottom nav -->
+
+                <!-- System Metadata -->
+                <div class="advanced-section hidden-by-slider" data-level="3">
+                    <div class="guide-meta-big">
+                        <p>Version <span id="overview-version" class="code-font">v1.0</span></p>
+                        <p id="overview-author">Author</p>
+                    </div>
+                    <div class="sidebar-card action-card">
+                        <button class="btn w-full" id="btn-fork">
+                            <i data-lucide="git-fork"></i> Make your own version
+                        </button>
+                    </div>
+                    <div class="sidebar-card lineage-card">
+                        <h3>Family Tree</h3>
+                        <div class="lineage-graph" id="overview-lineage-graph">
+                            <!-- Lineage graph injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Guide Step -->
+        <section id="view-guide-step" class="view hidden">
+            <div class="step-navigation-top hide-on-level-1">
+                <div class="step-progress code-font" id="step-progress">Step 1 / 5</div>
+            </div>
+
+            <div class="step-layout">
+                <div class="step-content-area">
+                    <h2 id="step-number-title" class="hide-on-level-1">Step 1</h2>
+                    
+                    <div id="step-image-container" class="step-image-container"></div>
+
+                    <p id="step-text-basic" class="step-main-text">Basic instruction goes here.</p>
+                    
+                    <div id="step-text-detailed" class="step-detail-text hidden-by-slider" data-level="2">
+                        <h3>Tips & Details</h3>
+                        <p id="step-detailed-content">Extra hints and explanations go here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Maker Mode (Step Editor) -->
+        <section id="view-maker-step" class="view hidden">
+            <div class="step-navigation-top hide-on-level-1">
+                <div class="step-progress code-font" id="maker-step-progress">Editing Step 1</div>
+            </div>
+
+            <div class="step-layout">
+                <div class="step-content-area">
+                    <h2>What do you do in this step?</h2>
+                    
+                    <div class="form-group">
+                        <label>Basic Instruction</label>
+                        <textarea id="maker-step-simple" class="form-textarea" rows="3" placeholder="e.g., Fold the paper in half." tabindex="0"></textarea>
+                    </div>
+
+                    <div class="form-group hidden-by-slider" data-level="2">
+                        <label>Extra Tips & Details (Optional)</label>
+                        <textarea id="maker-step-detailed" class="form-textarea" rows="3" placeholder="e.g., Make sure the edges are perfectly aligned before pressing down." tabindex="0"></textarea>
+                    </div>
+
+                    <div class="form-group hidden-by-slider" data-level="2">
+                        <label>Picture URL (Optional)</label>
+                        <input type="text" id="maker-step-image" class="form-input" placeholder="https://example.com/image.jpg" tabindex="0">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Maker Mode (Overview Editor) -->
+        <section id="view-maker-overview" class="view hidden">
+            <div class="fork-layout">
+                <div class="fork-header hide-on-level-1">
+                    <h1>Finalize Guide</h1>
+                    <p>Review and publish your guide.</p>
+                </div>
+                
+                <form id="maker-publish-form" class="fork-form">
+                    <div class="form-group">
+                        <label>Guide Title</label>
+                        <input type="text" id="maker-guide-title" class="form-input" required tabindex="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>What do you need? (Materials)</label>
+                        <textarea id="maker-guide-materials" class="form-textarea" rows="6" placeholder="Paper&#10;Scissors&#10;Glue" tabindex="0"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary massive-btn w-full" tabindex="0">Publish Guide</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Universal Bottom Navigation -->
+    <div id="global-bottom-nav" class="bottom-control-panel">
+        <div class="bottom-panel-inner" id="bottom-nav-content">
+            <!-- Dynamically injected by JS based on state -->
+        </div>
+    </div>
+
+    <!-- The Encouragement Companion -->
+    <div id="companion-container">
+        <div class="speech-bubble" id="companion-speech">You can make it!</div>
+        <div class="companion-avatar" id="companion-avatar" title="Click me for a boost!" tabindex="0">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 85 C30 85, 20 80, 25 65 C10 65, 5 45, 20 40 C15 25, 25 10, 35 25 C40 15, 60 15, 55 35 C70 25, 85 35, 70 50 C85 60, 80 80, 65 75 C60 90, 45 90, 40 85 Z" fill="#ffffff"/>
+            </svg>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
